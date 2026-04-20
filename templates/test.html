@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TEST</title>
+</head>
+<body>
+<h1>Test</h1>
+<p>La hora es: <strong>{{ hora_servidor|date:"H:i:s" }}</strong></p>
+{%  with varTemplate = "Variable en Template" %}
+<h1>Esto es una: {{ varTemplate }}</h1>
+{% endwith %}
+<a href= "{% url 'index' %}">Ir a Inicio</a>
+</body>
+</html>
