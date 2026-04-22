@@ -1,10 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Catálogo de Servicios - Django</title>
+    <link href="{% static '/css/style.css' %}" rel="stylesheet">
 </head>
 <body>
+
+    <header class="hero">
+        <h1>Catálogo de Servicios</h1>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; max-width: 1200px; margin: 0 auto;">
+        {% for servicio in servicios %}
+        <article class="card">
+            <h4>{{ servicio.titulo }}</h4>
+            <p>{{ servicio.descripcion }}</p>
+            <a href="#" class="btn-services">Conocer más</a>
+        </article>
+        {% empty %}
+        <article class="card">
+            <p>No hay servicios registrados por el momento.</p>
+        </article>
+        {% endfor %}
+    </div>
 
 </body>
 </html>

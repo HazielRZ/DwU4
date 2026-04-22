@@ -1,17 +1,21 @@
 from django.shortcuts import render
-import datetime
-# Create your views here.
-
-from django.http import HttpResponse
-from django.template import loader
 
 def index(request):
-    template = loader.get_template('index.html')
-    return HttpResponse(template.render({}, request))
 
-def test(request):
-    now = datetime.datetime.now()
     context = {
-        'now': now,
+        'servicios': [
+            {
+                'titulo': 'Desarrollo Web Fullstack',
+                'descripcion': 'Creación de aplicaciones web robustas y escalables.',
+            },
+            {
+                'titulo': 'Diseño Frontend UI',
+                'descripcion': 'Interfaces modernas e intuitivas optimizadas para experiencia de usuario.',
+            },
+            {
+                'titulo': 'Backend e Integraciones',
+                'descripcion': 'Desarrollo de APIs e integración de sistemas complejos.',
+            }
+        ]
     }
-    return render(request, 'test.html', context)
+    return render(request, 'index.html', context)
