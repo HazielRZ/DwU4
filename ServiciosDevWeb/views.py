@@ -4,6 +4,7 @@ def index(request):
 
     context = {
         'servicios': [
+
             {
                 'titulo': 'Desarrollo Web Fullstack',
                 'descripcion': 'Creación de aplicaciones web robustas y escalables.',
